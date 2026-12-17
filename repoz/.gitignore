@@ -1,7 +1,54 @@
-bin/
-obj/
-.cache/
+# ==========================================
+# LzsCover — .NET / WPF
+# ==========================================
+
+# Результаты сборки
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+dist/
+build-pair*/
+
+# Visual Studio
 .vs/
 *.user
 *.suo
+*.userosscache
+*.sln.docstates
+*.wpftmp.csproj
+*_wpftmp.csproj
+
+# Другие среды разработки
+.idea/
+.vscode/
+*.DotSettings.user
+
+# Кэш и инструменты разработки
+.cache/
+.dsh/
+
+# Результаты тестирования
 TestResults/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+
+# Временные файлы
+*.log
+*.tmp
+*.bak
+*.old
+*.pdb
+*.cache
+
+# Системные файлы
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Финальная сборка
+run/*
+!run/lzscover.exe
