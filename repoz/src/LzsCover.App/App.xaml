@@ -1,0 +1,16 @@
+<Application x:Class="LzsCover.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:LzsCover.App.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Light.xaml" />
+                <ResourceDictionary Source="Themes/Theme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+            <converters:EnumToBoolConverter x:Key="EnumToBool" />
+            <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

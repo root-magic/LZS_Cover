@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <HardwareApp Condition="'$(HardwareApp)' == ''">true</HardwareApp>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\Images\kai.ico</ApplicationIcon>
+    <ApplicationIcon Condition="'$(HardwareApp)' == 'true'">Assets\Images\logic.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>LzsCover.App</RootNamespace>
+    <AssemblyName>LzsCover</AssemblyName>
+    <AssemblyName Condition="'$(HardwareApp)' == 'true'">lzscover</AssemblyName>
+    <DefineConstants Condition="'$(HardwareApp)' == 'true'">$(DefineConstants);HARDWARE_APP</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LzsCover.Core\LzsCover.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\Images\*.png" />
+    <Resource Include="Assets\Images\kai.ico" />
+    <Resource Include="Assets\Images\logic.ico" />
+  </ItemGroup>
+
+</Project>

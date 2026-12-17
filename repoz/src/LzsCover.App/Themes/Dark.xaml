@@ -1,0 +1,87 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1C1C1C" Offset="0" />
+        <GradientStop Color="#141414" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="ComparisonCardBrush" Color="#A62B2B2B" />
+    <SolidColorBrush x:Key="GlassSurfaceBrush" Color="#A62B2B2B" />
+    <SolidColorBrush x:Key="GlassBorderBrush" Color="#55777777" />
+    <SolidColorBrush x:Key="PaperBrush" Color="#181818" />
+    <SolidColorBrush x:Key="ThemeSwitchBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#222222" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#2D2D2D" />
+    <SolidColorBrush x:Key="InkBrush" Color="#EFEFEF" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#A9A9A9" />
+    <SolidColorBrush x:Key="LineBrush" Color="#373737" />
+    <SolidColorBrush x:Key="LineStrongBrush" Color="#525252" />
+
+    <SolidColorBrush x:Key="KaiBrush" Color="#E0E0E0" />
+    <SolidColorBrush x:Key="KaiHoverBrush" Color="#A8A8A8" />
+    <SolidColorBrush x:Key="KaiSoftBrush" Color="#2D2D2D" />
+    <SolidColorBrush x:Key="OnKaiBrush" Color="#202020" />
+
+    <SolidColorBrush x:Key="MatrixBackgroundBrush" Color="#151515" />
+    <SolidColorBrush x:Key="MatrixGridBrush" Color="#363636" />
+    <SolidColorBrush x:Key="MatrixMutedBrush" Color="#A9A9A9" />
+    <SolidColorBrush x:Key="BitOnBrush" Color="#F4F4F4" />
+    <SolidColorBrush x:Key="BitOffBrush" Color="#555555" />
+
+    <SolidColorBrush x:Key="AmberBrush" Color="#919191" />
+    <SolidColorBrush x:Key="AmberSoftBrush" Color="#2D2D2D" />
+    <SolidColorBrush x:Key="CyanBrush" Color="#A9A9A9" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#B54343" />
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#382525" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#8BC3A0" />
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#1D1D1D" />
+
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#B0B0B0" />
+    <SolidColorBrush x:Key="WarningTextBrush" Color="#8D8D8D" />
+    <SolidColorBrush x:Key="HeaderTextBrush" Color="#F4F4F4" />
+    <SolidColorBrush x:Key="DemoTextBrush" Color="#D7D7D7" />
+    <SolidColorBrush x:Key="MatrixBorderBrush" Color="#363636" />
+
+    <SolidColorBrush x:Key="TraceSelectionBrush" Color="#373737" />
+    <SolidColorBrush x:Key="TraceHoverBrush" Color="#2D2D2D" />
+
+    <SolidColorBrush x:Key="TreeFillBrush" Color="#222222" />
+    <SolidColorBrush x:Key="TreePrunedFillBrush" Color="#2D2D2D" />
+    <SolidColorBrush x:Key="TreeStrokeBrush" Color="#525252" />
+    <SolidColorBrush x:Key="TreeTextBrush" Color="#EFEFEF" />
+    <SolidColorBrush x:Key="TreeMutedBrush" Color="#A9A9A9" />
+    <SolidColorBrush x:Key="TreeBestFillBrush" Color="#919191" />
+    <SolidColorBrush x:Key="TreeBestStrokeBrush" Color="#919191" />
+    <SolidColorBrush x:Key="TreeBestTextBrush" Color="#FFFFFF" />
+
+    <SolidColorBrush x:Key="MatrixDrawingPanelBrush" Color="#252525" />
+    <SolidColorBrush x:Key="MatrixDrawingGridBrush" Color="#373737" />
+    <SolidColorBrush x:Key="MatrixDrawingHeaderBrush" Color="#A9A9A9" />
+    <SolidColorBrush x:Key="MatrixDrawingBitOnBrush" Color="#F9F9F9" />
+    <SolidColorBrush x:Key="MatrixDrawingBitOffBrush" Color="#555555" />
+    <SolidColorBrush x:Key="MatrixDrawingCoveredBrush" Color="#A9A9A9" />
+    <SolidColorBrush x:Key="MatrixDrawingCoveredWashBrush" Color="#262626" />
+    <SolidColorBrush x:Key="MatrixDrawingSelectedWashBrush" Color="#2F2F2F" />
+    <SolidColorBrush x:Key="MatrixDrawingSelectedBarBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="MatrixDrawingDangerBrush" Color="#7E7E7E" />
+    <SolidColorBrush x:Key="MatrixDrawingDangerWashBrush" Color="#1F1F1F" />
+    <SolidColorBrush x:Key="MatrixDrawingHoverBrush" Color="#919191" />
+    <SolidColorBrush x:Key="MatrixDrawingFlashWashBrush" Color="#303030" />
+    <SolidColorBrush x:Key="MatrixDrawingActiveWashBrush" Color="#2F2F2F" />
+    <SolidColorBrush x:Key="MatrixDrawingMaskStripBrush" Color="#171717" />
+    <SolidColorBrush x:Key="MatrixDrawingMaskLabelBrush" Color="#959595" />
+    <SolidColorBrush x:Key="MatrixDrawingMaskOnBrush" Color="#DFDFDF" />
+    <SolidColorBrush x:Key="MatrixDrawingMaskOffBrush" Color="#555555" />
+    <SolidColorBrush x:Key="MatrixDrawingElementFillBrush" Color="#292929" />
+    <SolidColorBrush x:Key="MatrixDrawingElementMaskedBrush" Color="#1C1C1C" />
+    <SolidColorBrush x:Key="MatrixDrawingElementBorderBrush" Color="#3E3E3E" />
+    <SolidColorBrush x:Key="MatrixDrawingElementDimText" Color="#555555" />
+    <SolidColorBrush x:Key="MatrixDrawingStateBrush" Color="#959595" />
+    <SolidColorBrush x:Key="MatrixDrawingBitOffText" Color="#737373" />
+    <SolidColorBrush x:Key="MatrixDrawingInkBrush" Color="#161616" />
+<SolidColorBrush x:Key="BackdropTintBrush" Color="#B3000000" />
+    <SolidColorBrush x:Key="ShellGlassBrush" Color="#50202020" />
+    <SolidColorBrush x:Key="FormulaInk" Color="#FFFFFF" />
+</ResourceDictionary>

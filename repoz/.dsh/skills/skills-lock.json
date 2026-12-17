@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-08T20:53:05.570Z",
+  "root": ".dsh/skills",
+  "skills": [
+    {
+      "name": "dotnet-csharp",
+      "source": "https://github.com/novotnyllc/dotnet-artisan/tree/main/plugins/dotnet-artisan/skills/dotnet-csharp",
+      "path": "plugins/dotnet-artisan/skills/dotnet-csharp",
+      "ref": "main",
+      "treeSha": "0baeac5b11f3c6960a968cd2286a2b0b4d5280a5",
+      "files": 27,
+      "expectedFiles": 27,
+      "complete": true,
+      "why": "Modern C# and .NET 10 standards: async, cancellation, code smells, API design."
+    },
+    {
+      "name": "frontend-design",
+      "source": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+      "path": "skills/frontend-design",
+      "ref": "main",
+      "treeSha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "files": 2,
+      "expectedFiles": 2,
+      "complete": true,
+      "why": "Official Anthropic design skill: intentional aesthetic direction, typography, layout."
+    },
+    {
+      "name": "hallmark",
+      "source": "https://github.com/Nutlope/hallmark/tree/main/skills/hallmark",
+      "path": "skills/hallmark",
+      "ref": "main",
+      "treeSha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "files": 187,
+      "expectedFiles": 187,
+      "complete": true,
+      "why": "Anti-generic design skill for new pages and redesigns."
+    },
+    {
+      "name": "impeccable",
+      "source": "https://github.com/pbakaus/impeccable/tree/main/.dsh/skills/impeccable",
+      "path": ".dsh/skills/impeccable",
+      "ref": "main",
+      "treeSha": "ad1290b19b57d041fdf090c9bee0cdfd4fce32a3",
+      "files": 63,
+      "expectedFiles": 63,
+      "complete": true,
+      "why": "Design vocabulary with critique/audit/polish commands; ships a DeepSeek Harness build."
+    },
+    {
+      "name": "mvvm",
+      "source": "https://github.com/managedcode/dotnet-skills/tree/main/catalog/Libraries/MVVM-Toolkit/skills/mvvm",
+      "path": "catalog/Libraries/MVVM-Toolkit/skills/mvvm",
+      "ref": "main",
+      "treeSha": "48582730a55eac3504a0fec990aeabce958452aa",
+      "files": 4,
+      "expectedFiles": 4,
+      "complete": true,
+      "why": "MVVM separation, testable view models, INotifyPropertyChanged/ICommand."
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max",
+      "path": ".claude/skills/ui-ux-pro-max",
+      "ref": "main",
+      "treeSha": "dcb7d30481a199b2c34d8b55316a2e5b44c6fcc7",
+      "files": 89,
+      "expectedFiles": 89,
+      "complete": true,
+      "why": "Design intelligence: styles, palettes, font pairings, UX guidelines, charts, stack rules."
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+      "path": "skills/web-design-guidelines",
+      "ref": "main",
+      "treeSha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "files": 2,
+      "expectedFiles": 2,
+      "complete": true,
+      "why": "Prescriptive UI rules: spacing, typography, contrast, interaction, accessibility."
+    },
+    {
+      "name": "wpf",
+      "source": "https://github.com/managedcode/dotnet-skills/tree/main/catalog/Frameworks/WPF/skills/wpf",
+      "path": "catalog/Frameworks/WPF/skills/wpf",
+      "ref": "main",
+      "treeSha": "48582730a55eac3504a0fec990aeabce958452aa",
+      "files": 4,
+      "expectedFiles": 4,
+      "complete": true,
+      "why": "WPF on modern .NET: XAML, binding, commands, threading, styling, migration."
+    },
+    {
+      "name": "xunit",
+      "source": "https://github.com/managedcode/dotnet-skills/tree/main/catalog/Testing/xUnit/skills/xunit",
+      "path": "catalog/Testing/xUnit/skills/xunit",
+      "ref": "main",
+      "treeSha": "48582730a55eac3504a0fec990aeabce958452aa",
+      "files": 5,
+      "expectedFiles": 5,
+      "complete": true,
+      "why": "xUnit v2/v3 packages, runner and CLI guidance for the Core test project."
+    }
+  ]
+}

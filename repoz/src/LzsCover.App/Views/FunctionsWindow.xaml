@@ -1,0 +1,158 @@
+<Window x:Class="LzsCover.App.Views.FunctionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:LzsCover.App.Controls"
+        Title="Функции выводов"
+        Width="820"
+        Height="780"
+        MinWidth="660"
+        MinHeight="520"
+        WindowStartupLocation="CenterOwner"
+        Foreground="{DynamicResource FormulaInk}"
+        ShowInTaskbar="False"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="{StaticResource UiFont}">
+    <Grid Margin="24">
+        <Border Background="{DynamicResource SurfaceBrush}"
+                CornerRadius="18"
+                Effect="{StaticResource CardShadow}"
+                Padding="30,26">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0,18,0,0">
+                    <Button Content="Понятно"
+                            Style="{StaticResource GhostButton}" Foreground="{DynamicResource FormulaInk}"
+                            MinWidth="110"
+                            IsCancel="True"
+                            Click="Close_Click" />
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Функции выводов"
+                                   FontFamily="{StaticResource DisplayFont}"
+                                   FontSize="28"
+                                   FontWeight="Bold" />
+                        <TextBlock Text="Рекуррентные соотношения для верхнего и нижнего слоёв"
+                                   Foreground="{DynamicResource FormulaInk}"
+                                   Margin="0,4,0,0" />
+
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="12"
+                                Padding="14"
+                                Margin="0,20,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="132" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <controls:ElementDiagram Kind="Upper"
+                                                         Width="122"
+                                                         Height="96"
+                                                         VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="Верхний слой" Style="{StaticResource SectionLabel}" Foreground="{DynamicResource FormulaInk}" />
+                                    <TextBlock
+                                               FontSize="15"
+                                               Margin="0,8,0,0" ><Run Text="ξ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j" /><Run Text=" = ξ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j−1" /><Run Text=" ∨ a" /><Run BaselineAlignment="Subscript" FontSize="10" Text="ij" /><Run Text=" · ȳ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j" /><Run Text="        y" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j" /><Run Text=" = m" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j" /><Run Text=" · ξ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j−1" /></TextBlock>
+                                    <TextBlock
+                                               Foreground="{DynamicResource FormulaInk}"
+                                               FontSize="12"
+                                               Margin="0,6,0,0" ><Run Text="ξ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="0" /><Run Text=" = 0,   y" /><Run BaselineAlignment="Subscript" FontSize="10" Text="0" /><Run Text="(j) = 0,   j = 1..n" /></TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="12"
+                                Padding="14"
+                                Margin="0,12,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="132" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <controls:ElementDiagram Kind="Lower"
+                                                         Width="122"
+                                                         Height="96"
+                                                         VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="Нижний слой" Style="{StaticResource SectionLabel}" Foreground="{DynamicResource FormulaInk}" />
+                                    <TextBlock
+                                               FontSize="15"
+                                               Margin="0,8,0,0" ><Run Text="φ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="i" /><Run Text=" = φ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="i−1" /><Run Text=" ∨ ā" /><Run BaselineAlignment="Subscript" FontSize="10" Text="ij" /><Run Text=" · ȳ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j" /><Run Text="        y" /><Run BaselineAlignment="Subscript" FontSize="10" Text="i" /><Run Text=" = m" /><Run BaselineAlignment="Subscript" FontSize="10" Text="i" /><Run Text=" · φ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="i−1" /></TextBlock>
+                                    <TextBlock
+                                               Foreground="{DynamicResource FormulaInk}"
+                                               FontSize="12"
+                                               Margin="0,6,0,0" ><Run Text="φ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="0" /><Run Text=" = 0,   y" /><Run BaselineAlignment="Subscript" FontSize="10" Text="0" /><Run Text=" = 0,   i = 1..m" /></TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="12"
+                                Padding="14"
+                                Margin="0,12,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="132" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <controls:ElementDiagram Kind="UpperExtra"
+                                                         Width="122"
+                                                         Height="96"
+                                                         VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="Дополнительный элемент верхнего слоя (n+1, i)"
+                                               Style="{StaticResource SectionLabel}" Foreground="{DynamicResource FormulaInk}" />
+                                    <TextBlock
+                                               FontSize="15"
+                                               Margin="0,8,0,0" ><Run Text="φ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="i" /><Run Text=" = φ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="i−1" /><Run Text=" ∨ y" /><Run BaselineAlignment="Subscript" FontSize="10" Text="n+1,i" /><Run Text="        ξ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="n+1" /><Run Text=" = y" /><Run BaselineAlignment="Subscript" FontSize="10" Text="n+1,i" /><Run Text=" · φ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="i−1" /></TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="12"
+                                Padding="14"
+                                Margin="0,12,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="132" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <controls:ElementDiagram Kind="LowerExtra"
+                                                         Width="122"
+                                                         Height="96"
+                                                         VerticalAlignment="Center" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Text="Дополнительный элемент нижнего слоя (j, m+1)"
+                                               Style="{StaticResource SectionLabel}" Foreground="{DynamicResource FormulaInk}" />
+                                    <TextBlock
+                                               FontSize="15"
+                                               Margin="0,8,0,0" ><Run Text="ξ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j" /><Run Text=" = ξ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j−1" /><Run Text=" ∨ y" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j,m+1" /><Run Text="        φ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="m+1" /><Run Text=" = y" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j,m+1" /><Run Text=" · ξ" /><Run BaselineAlignment="Subscript" FontSize="10" Text="j−1" /></TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Text="Как это связано с программой"
+                                   Style="{StaticResource SectionLabel}" Foreground="{DynamicResource FormulaInk}"
+                                   Margin="0,22,0,8" />
+                        <TextBlock TextWrapping="Wrap"
+                                   LineHeight="20"
+                                   Foreground="{DynamicResource FormulaInk}">
+                            Верхний слой вычёркивает по одной единице в активных столбцах за такт.
+                            Нижнее обрамление останавливает такты и выбирает первый слева столбец.
+                            Нижний слой вычёркивает нули в строках-кандидатах; правое обрамление
+                            выбирает первую сверху завершившую строку. Её импликанта поступает в решение,
+                            покрытые столбцы выключаются маской MX. При замкнутом отводе MX нижний слой учитывает только активные столбцы.
+                            При разомкнутом отводе Сн учитывает все столбцы.
+                        </TextBlock>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

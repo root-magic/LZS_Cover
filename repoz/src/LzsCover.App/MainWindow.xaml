@@ -1,0 +1,727 @@
+<Window x:Class="LzsCover.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:LzsCover.App.Controls"
+        xmlns:vm="clr-namespace:LzsCover.App.ViewModels"
+        Title="Минимальное покрытие — покрытие булевой матрицы"
+        Icon="Assets/Images/kai.ico"
+        Width="1440"
+        Height="920"
+        MinWidth="1080"
+        ResizeMode="CanResizeWithGrip"
+        WindowStyle="SingleBorderWindow"
+        SizeToContent="Manual"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        FontFamily="{StaticResource UiFont}"
+        Foreground="{DynamicResource InkBrush}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.InputBindings>
+        <KeyBinding Key="Enter" Modifiers="Control" Command="{Binding RunCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
+    </Window.InputBindings>
+
+    <Grid ClipToBounds="True">
+        <!-- Blur the backdrop only; text, cells and controls stay crisp. -->
+        <Border Margin="-24" IsHitTestVisible="False">
+            <Border.Background>
+                <ImageBrush ImageSource="Assets/Images/silk-background.png"
+                            Viewbox="0,0,1,0.82" ViewboxUnits="RelativeToBoundingBox"
+                            Stretch="UniformToFill" />
+            </Border.Background>
+            <Border.Effect><BlurEffect Radius="20" RenderingBias="Quality" /></Border.Effect>
+        </Border>
+        <Border Background="{DynamicResource BackdropTintBrush}" IsHitTestVisible="False" />
+        <Border Margin="12" Padding="14" CornerRadius="30"
+                BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1"
+                Background="{DynamicResource ShellGlassBrush}"><Grid><Grid.ColumnDefinitions>
+ <ColumnDefinition Width="184" MinWidth="184" MaxWidth="320" />
+ <ColumnDefinition Width="14" />
+ <ColumnDefinition Width="*" MinWidth="760" />
+</Grid.ColumnDefinitions>
+<GridSplitter Grid.Column="1" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+ HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"
+ ShowsPreview="True" Cursor="SizeWE" ToolTip="Потяните, чтобы изменить ширину меню"
+ AutomationProperties.Name="Ширина панели алгоритмов" />
+<Border Grid.Column="0" Margin="0" Padding="14,24" CornerRadius="28" Background="{DynamicResource SurfaceBrush}">
+ <DockPanel LastChildFill="True">
+  <StackPanel DockPanel.Dock="Top">
+   <TextBlock Text="LZS / COVER" FontSize="21" FontWeight="Bold" Margin="8,0,0,5" />
+   <TextBlock Text="Лаборатория синтеза" Style="{StaticResource SmallText}" Margin="8,0,0,38" />
+   <Border Background="{DynamicResource KaiBrush}" CornerRadius="18" Padding="8,10">
+    <TextBlock Text="Поиск покрытия" HorizontalAlignment="Center" Foreground="{DynamicResource OnKaiBrush}" FontWeight="Bold" />
+   </Border>
+   <Border Style="{StaticResource Divider}" Margin="8,26" />
+   <TextBlock Text="ИНСТРУМЕНТЫ" Style="{StaticResource SectionLabel}" Margin="8,0,0,14" />
+   <Button Content="Импорт матрицы" Style="{StaticResource GhostButton}" Command="{Binding ImportCommand}" Margin="0,0,0,10" />
+   <Button Content="Вставить матрицу" Style="{StaticResource GhostButton}" Command="{Binding PasteCommand}" Margin="0,0,0,10" />
+   <Button Content="Функции выводов" Style="{StaticResource GhostButton}" Click="OpenFunctions_Click" />
+   <Button Content="Аппаратная среда" Style="{StaticResource GhostButton}" Click="OpenHardware_Click" Margin="0,10,0,0" />
+  </StackPanel>
+  <StackPanel VerticalAlignment="Bottom" Margin="8,24,8,0">
+   <TextBlock Text="КНИТУ-КАИ" FontWeight="SemiBold" />
+   <TextBlock Text="Покрытие булевой матрицы" TextWrapping="Wrap" Style="{StaticResource SmallText}" Margin="0,6,0,0" />
+  </StackPanel>
+ </DockPanel>
+</Border>
+    <Grid Grid.Column="2">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Height="48"
+                Padding="8,0"
+                Background="Transparent"
+                BorderBrush="{DynamicResource LineBrush}"
+                BorderThickness="0,0,0,1">
+            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Stretch"><Grid Width="1160">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="38"
+                            Height="38"
+                            CornerRadius="12"
+                            Background="{DynamicResource KaiBrush}">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="КАИ"
+                                       FontFamily="{StaticResource DisplayFont}"
+                                       FontSize="10"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource OnKaiBrush}"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Минимальное покрытие"
+                                   FontFamily="{StaticResource DisplayFont}"
+                                   FontSize="17"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource InkBrush}" />
+                        <TextBlock Text="КНИТУ-КАИ · покрытие булевой матрицы"
+                                   Style="{StaticResource SmallText}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <Button Style="{StaticResource GhostButton}"
+                            Width="32"
+                            Height="32"
+                            Padding="0"
+                            Margin="0,0,10,0"
+                            Command="{Binding ToggleThemeCommand}"
+                            ToolTip="Светлая / тёмная тема">
+                        <Grid Width="16" Height="16">
+                            <Ellipse Stroke="{DynamicResource InkBrush}" StrokeThickness="1.6" />
+                            <Path Data="M 8,1 A 7,7 0 0 0 8,15 Z" Fill="{DynamicResource InkBrush}" />
+                        </Grid>
+                    </Button>
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Margin="0,0,14,0"
+                                Visibility="{Binding HasStory, Converter={StaticResource BoolToVis}}">
+                        <Button Content="{Binding DemoPlayGlyph}"
+                                Style="{StaticResource GhostButton}"
+                                MinWidth="32"
+                                Padding="6,5"
+                                Command="{Binding ToggleDemoCommand}"
+                                ToolTip="Пуск / пауза" />
+                        <Button Content="Сброс"
+                                Style="{StaticResource GhostButton}"
+                                MinWidth="52"
+                                Padding="6,5"
+                                Margin="4,0,0,0"
+                                Command="{Binding DemoRestartCommand}"
+                                ToolTip="С начала" />
+                        <Button Content="‹"
+                                Style="{StaticResource GhostButton}"
+                                MinWidth="28"
+                                Padding="6,5"
+                                Margin="4,0,0,0"
+                                Command="{Binding DemoPrevCommand}"
+                                ToolTip="Предыдущая фаза" />
+                        <Button Content="›"
+                                Style="{StaticResource GhostButton}"
+                                MinWidth="28"
+                                Padding="6,5"
+                                Margin="4,0,0,0"
+                                Command="{Binding DemoNextCommand}"
+                                ToolTip="Следующая фаза" />
+                        <Button Content="{Binding DemoSpeedLabel}"
+                                Style="{StaticResource GhostButton}"
+                                MinWidth="42"
+                                Padding="6,5"
+                                Margin="8,0,0,0"
+                                Command="{Binding CycleDemoSpeedCommand}"
+                                ToolTip="Скорость" />
+                        <TextBlock Text="{Binding DemoPositionText}"
+                                   FontFamily="{StaticResource MonoFont}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   VerticalAlignment="Center"
+                                   Margin="8,0,0,0" />
+                    </StackPanel>
+
+
+                    <Button Content="{Binding RunButtonText}"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding RunCommand}"
+                            MinWidth="118" Padding="18,8" />
+                    <Button Content="□" Style="{StaticResource GhostButton}"
+                            Width="30" Height="30" Padding="0" Margin="10,0,0,0"
+                            Click="ToggleWindowSize_Click" ToolTip="Развернуть / восстановить окно"
+                            AutomationProperties.Name="Развернуть или восстановить окно" />
+                    <Button Content="✕" Style="{StaticResource GhostButton}"
+                            Width="30" Height="30" Padding="0" Margin="6,0,0,0"
+                            Click="CloseWindow_Click" ToolTip="Закрыть приложение"
+                            AutomationProperties.Name="Закрыть приложение" />
+                </StackPanel>
+            </Grid></Viewbox>
+        </Border>
+
+        <!-- Parameter strip -->
+        <Border Grid.Row="1"
+                Height="38"
+                Padding="8,0"
+                CornerRadius="16"
+                Background="{DynamicResource GlassSurfaceBrush}"
+                BorderBrush="{DynamicResource LineBrush}"
+                BorderThickness="0,0,0,1">
+            <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Stretch"><Grid Width="1160">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Размер"
+                               Style="{StaticResource SectionLabel}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0" />
+                    <TextBox Width="58"
+                             Height="30"
+                             MaxLength="2"
+                             VerticalAlignment="Center"
+                             TextAlignment="Center"
+                             Padding="4,4"
+                             Text="{Binding Rows, UpdateSourceTrigger=LostFocus}" />
+                    <TextBlock Text="×"
+                               Margin="7,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource MutedBrush}" />
+                    <TextBox Width="58"
+                             Height="30"
+                             MaxLength="2"
+                             VerticalAlignment="Center"
+                             TextAlignment="Center"
+                             Padding="4,4"
+                             Text="{Binding Columns, UpdateSourceTrigger=LostFocus}" />
+
+                    <Border Width="1" Height="20" Margin="18,0" Background="{DynamicResource LineBrush}" />
+
+                    <TextBlock Text="Плотность"
+                               Style="{StaticResource SectionLabel}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0" />
+                    <Slider Width="110"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource DensitySlider}"
+                            Minimum="5"
+                            Maximum="95"
+                            Value="{Binding DensityPercent}" />
+                    <TextBlock Text="{Binding DensityText}"
+                               Style="{StaticResource MonoText}"
+                               VerticalAlignment="Center"
+                               Width="40"
+                               TextAlignment="Right" />
+
+                    <Border Width="1" Height="20" Margin="18,0" Background="{DynamicResource LineBrush}" />
+
+                    <Button Content="Сгенерировать"
+                            Style="{StaticResource GhostButton}"
+                            Command="{Binding GenerateCommand}" />
+                    <Button Content="Очистить"
+                            Style="{StaticResource GhostButton}"
+                            Margin="8,0,0,0"
+                            Command="{Binding ClearCommand}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+<TextBlock Text="Лимит"
+                               Style="{StaticResource SectionLabel}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <TextBox Width="52"
+                             Height="30"
+                             MaxLength="3"
+                             VerticalAlignment="Center"
+                             TextAlignment="Center"
+                             Padding="4,4"
+                             Text="{Binding TimeLimitSeconds, UpdateSourceTrigger=LostFocus}" />
+                    <TextBlock Text="с"
+                               VerticalAlignment="Center"
+                               Margin="5,0,0,0"
+                               Foreground="{DynamicResource MutedBrush}" />
+                </StackPanel>
+            </Grid></Viewbox>
+        </Border>
+
+        <!-- Error banner -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource DangerSoftBrush}"
+                Padding="24,8"
+                Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="!"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource DangerBrush}"
+                               Margin="0,0,10,0" />
+                    <TextBlock Text="{Binding ErrorText}"
+                               Foreground="{DynamicResource DangerBrush}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="Закрыть"
+                        Style="{StaticResource QuietButton}"
+                        Command="{Binding ClearErrorCommand}" />
+            </Grid>
+        </Border>
+
+        <!-- Workspace -->
+        <Grid Grid.Row="3" Margin="0,12,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="400" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="316" MinWidth="300" MaxWidth="560" />
+            </Grid.ColumnDefinitions>
+
+            <GridSplitter Grid.Column="1" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"
+                          ShowsPreview="True" Cursor="SizeWE" ToolTip="Потяните, чтобы изменить ширину результата"
+                          AutomationProperties.Name="Ширина панели результата" />
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1.25*" MinHeight="180" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="1*" MinHeight="170" />
+                </Grid.RowDefinitions>
+
+                <GridSplitter Grid.Row="1" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"
+                              ShowsPreview="True" Cursor="SizeNS" ToolTip="Потяните, чтобы изменить высоту матрицы и трассировки"
+                              AutomationProperties.Name="Граница матрицы и трассировки" />
+                <!-- Matrix instrument panel -->
+                <Border Grid.Row="0"
+                        CornerRadius="26"
+                        Background="{DynamicResource MatrixBackgroundBrush}"
+                        BorderBrush="{DynamicResource GlassBorderBrush}"
+                        BorderThickness="1"
+                        Effect="{StaticResource CardShadow}"
+                        ClipToBounds="True">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border Padding="18,14"
+                                BorderBrush="{DynamicResource MatrixBorderBrush}"
+                                BorderThickness="0,0,0,1">
+                            <Grid>
+                                <StackPanel>
+                                    <TextBlock Text="Матрица"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource HeaderTextBrush}" />
+                                    <TextBlock Text="строки — импликанты, столбцы — минтермы · клик по клетке переключает 0/1"
+                                               FontFamily="{StaticResource UiFont}"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource MatrixMutedBrush}"
+                                               Margin="0,2,0,0"
+                                               Visibility="{Binding HasStory, Converter={StaticResource InverseBoolToVis}}" />
+                                    <TextBlock Text="{Binding DemoCaption}"
+                                               FontFamily="{StaticResource UiFont}"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource DemoTextBrush}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding DemoCaption}"
+                                               Margin="0,2,0,0"
+                                               Visibility="{Binding HasStory, Converter={StaticResource BoolToVis}}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding MatrixSummary}"
+                                           HorizontalAlignment="Right"
+                                           VerticalAlignment="Center"
+                                           FontFamily="{StaticResource MonoFont}"
+                                           FontSize="14"
+                                           Foreground="{DynamicResource HeaderTextBrush}" />
+                            </Grid>
+                        </Border>
+
+                        <ScrollViewer x:Name="MatrixHost"
+                                      Grid.Row="1"
+                                      HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalContentAlignment="Stretch"
+                                      VerticalContentAlignment="Stretch"
+                                      SizeChanged="OnMatrixHostSizeChanged">
+                            <controls:MatrixGrid x:Name="MatrixView"
+                                                 Matrix="{Binding MatrixModel}"
+                                                 SelectedRowsMask="{Binding SelectedRowsMask}"
+                                                 ActiveColumn="{Binding ActiveColumn}"
+                                                 CandidateRowsMask="{Binding CandidateRowsMask}"
+                                                 FlashColumnsMask="{Binding FlashColumnsMask}"
+                                                 SchematicMode="{Binding IsDemoActive}"
+                                                 CellToggled="OnCellToggled"
+                                                 Margin="6" />
+                        </ScrollViewer>
+
+                        <Border Grid.Row="2"
+                                Padding="18,10"
+                                BorderBrush="{DynamicResource MatrixBorderBrush}"
+                                BorderThickness="0,1,0,0">
+                            <Grid>
+                                <WrapPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,18,0">
+                                        <Border Width="10" Height="10" CornerRadius="0" Background="{DynamicResource BitOnBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Text="1" Margin="6,0,0,0" FontSize="11" Foreground="{DynamicResource MatrixMutedBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,18,0">
+                                        <Ellipse Width="5" Height="5" Fill="{DynamicResource BitOffBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Text="0" Margin="6,0,0,0" FontSize="11" Foreground="{DynamicResource MatrixMutedBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,18,0">
+                                        <Border Width="3" Height="12" Background="{DynamicResource AmberBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Text="выбранная строка" Margin="6,0,0,0" FontSize="11" Foreground="{DynamicResource MatrixMutedBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,18,0">
+                                        <Border Width="12" Height="2" Background="{DynamicResource CyanBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Text="покрытый столбец" Margin="6,0,0,0" FontSize="11" Foreground="{DynamicResource MatrixMutedBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Width="12" Height="2" Background="{DynamicResource DangerBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Text="столбец без единиц" Margin="6,0,0,0" FontSize="11" Foreground="{DynamicResource MatrixMutedBrush}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="14,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Масштаб" Foreground="{DynamicResource MatrixMutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        <Slider x:Name="MatrixZoom" Minimum="0.7" Maximum="1.35" Value="0.9"
+                                                Width="90" Style="{StaticResource DensitySlider}"
+                                                ValueChanged="OnMatrixZoomChanged" ToolTip="Масштаб матрицы: 70–135%" />
+                                        <Button Content="Вписать" Style="{StaticResource QuietButton}" Click="FitMatrix_Click" Margin="8,0,0,0" />
+                                    </StackPanel>
+                                </WrapPanel>
+
+                                <TextBlock Text="{Binding EmptyColumnsText}"
+                                           HorizontalAlignment="Right"
+                                           VerticalAlignment="Center"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource DangerBrush}"
+                                           Visibility="{Binding HasEmptyColumns, Converter={StaticResource BoolToVis}}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Trace table -->
+                <Border Grid.Row="2"
+                        CornerRadius="26"
+                        Background="{DynamicResource GlassSurfaceBrush}"
+                        BorderBrush="{DynamicResource GlassBorderBrush}"
+                        BorderThickness="1"
+                        Effect="{StaticResource CardShadow}"
+                        Padding="18,14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding StoryTitle}" Style="{StaticResource SectionLabel}" VerticalAlignment="Center" />
+                                <Border Margin="10,0,0,0"
+                                        Padding="7,2"
+                                        CornerRadius="0"
+                                        Background="{DynamicResource SurfaceAltBrush}">
+                                    <TextBlock Text="Трассировка"
+                                               FontSize="10"
+                                               Foreground="{DynamicResource MutedBrush}" />
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                        Visibility="{Binding HasTrace, Converter={StaticResource BoolToVis}}">
+                                <Button Content="‹"
+                                        Style="{StaticResource StepButton}"
+                                        Command="{Binding StepBackCommand}"
+                                        ToolTip="Предыдущий шаг" />
+                                <TextBlock Text="{Binding TracePosition}"
+                                           FontFamily="{StaticResource MonoFont}"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource MutedBrush}"
+                                           VerticalAlignment="Center"
+                                           Margin="8,0" />
+                                <Button Content="›"
+                                        Style="{StaticResource StepButton}"
+                                        Command="{Binding StepForwardCommand}"
+                                        ToolTip="Следующий шаг" />
+                            </StackPanel>
+
+                            <TextBlock HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       FontSize="10"
+                                       Foreground="{DynamicResource MutedBrush}"
+                                       Text="× — ветвь отсечена · залитый круг — лучшее решение"
+                                       Visibility="{Binding IsExactTrace, Converter={StaticResource BoolToVis}}" />
+                        </Grid>
+
+                        <TextBlock Grid.Row="1"
+                                   Text="{Binding TraceHint}"
+                                   Style="{StaticResource SmallText}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,8"
+                                   Visibility="{Binding HasTrace, Converter={StaticResource BoolToVis}}" />
+
+                        <Grid Grid.Row="2" Margin="0,0,0,4"
+                              Visibility="{Binding HasTrace, Converter={StaticResource BoolToVis}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="40" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="110" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="шаг" Style="{StaticResource SmallText}" />
+                            <TextBlock Grid.Column="1" Text="столбец" Style="{StaticResource SmallText}" />
+                            <TextBlock Grid.Column="2" Text="кандидаты" Style="{StaticResource SmallText}" />
+                            <TextBlock Grid.Column="3" Text="покрывает" ToolTip="Количество единиц, которые покрывает строка среди активных столбцов" Style="{StaticResource SmallText}" />
+                            <TextBlock Grid.Column="4" Text="строка" Style="{StaticResource SmallText}" />
+                            <TextBlock Grid.Column="5" Text="импликанта" Style="{StaticResource SmallText}" />
+                        </Grid>
+
+                        <ListBox x:Name="TraceList"
+                                 Grid.Row="3"
+                                 Style="{StaticResource TraceList}"
+                                 Visibility="{Binding HasTrace, Converter={StaticResource BoolToVis}}"
+                                 ItemsSource="{Binding TraceRows}"
+                                 SelectedIndex="{Binding TraceSelectedIndex, Mode=TwoWay}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid MinHeight="30">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="40" />
+                                            <ColumnDefinition Width="90" />
+                                            <ColumnDefinition Width="110" />
+                                            <ColumnDefinition Width="90" />
+                                            <ColumnDefinition Width="80" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Number}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource InkBrush}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Column}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Candidates}" TextWrapping="Wrap" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Gain}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="4" Text="{Binding Row}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="5" Text="{Binding Selected}" FontFamily="{StaticResource MonoFont}" FontSize="12" VerticalAlignment="Center" Foreground="{DynamicResource InkBrush}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <ScrollViewer Grid.Row="1"
+                                      Grid.RowSpan="3"
+                                      Margin="0,8,0,0"
+                                      HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Auto"
+                                      Visibility="{Binding IsExactTrace, Converter={StaticResource BoolToVis}}">
+                            <controls:SearchTreeView Model="{Binding SearchTree}"
+                                                     VisibleCount="{Binding VisibleTreeNodes}"
+                                                     HighlightedNodeId="{Binding HighlightedNodeId}" />
+                        </ScrollViewer>
+
+                        <StackPanel Grid.Row="3"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Center"
+                                    MaxWidth="520"
+                                    Visibility="{Binding ShowTraceEmpty, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{Binding TraceEmptyText}"
+                                       Style="{StaticResource SmallText}"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       LineHeight="17" />
+                            
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="4"
+                                   Margin="0,8,0,0"
+                                   FontSize="10"
+                                   Foreground="{DynamicResource MutedBrush}"
+                                   Text="СТР — строка · СТЛ — столбец · НО — нижняя оценка"
+                                   Visibility="{Binding IsExactTrace, Converter={StaticResource BoolToVis}}" />
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Inspector -->
+            <Border Grid.Column="2"
+                    CornerRadius="26"
+                    Background="{DynamicResource GlassSurfaceBrush}"
+                    BorderBrush="{DynamicResource GlassBorderBrush}"
+                    BorderThickness="1"
+                    Effect="{StaticResource CardShadow}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="22,20">
+                    <StackPanel>
+
+                        <!-- Result -->
+                        <TextBlock Text="Результат" Style="{StaticResource SectionLabel}" />
+
+                        <TextBlock Text="{Binding StatusHeadline}"
+                                   FontFamily="{StaticResource DisplayFont}"
+                                   FontSize="25"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap"
+                                   Margin="0,7,0,0" />
+                        <TextBlock Text="{Binding StatusDetail}"
+                                   Style="{StaticResource SmallText}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,3,0,0" />
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="34"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Grid.Column="0" Grid.Row="0" Text="{Binding SizeText}"
+                                       Style="{StaticResource MetricText}" FontSize="22"
+                                       VerticalAlignment="Center" Margin="0,0,6,0"
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding SizeText}" />
+                            <TextBlock Grid.Column="0" Grid.Row="1" Text="{Binding RowsLabel}"
+                                       Style="{StaticResource SmallText}" Margin="0,2,6,0" />
+                            <TextBlock Grid.Column="1" Grid.Row="0" Text="{Binding CoverageText}"
+                                       Style="{StaticResource MetricText}" FontSize="22"
+                                       VerticalAlignment="Center" Margin="0,0,6,0"
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding CoverageText}" />
+                            <TextBlock Grid.Column="1" Grid.Row="1" Text="столбцов"
+                                       Style="{StaticResource SmallText}" Margin="0,2,6,0" />
+                            <TextBlock Grid.Column="2" Grid.Row="0" Text="{Binding ElapsedText}"
+                                       Style="{StaticResource MetricText}" FontSize="22"
+                                       VerticalAlignment="Center" Margin="0,0,6,0"
+                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding ElapsedText}" />
+                            <TextBlock Grid.Column="2" Grid.Row="1" Text="время"
+                                       Style="{StaticResource SmallText}" Margin="0,2,6,0" />
+                        </Grid>
+
+                        <Border Margin="0,16,0,0"
+                                Padding="0,10"
+                                BorderBrush="{DynamicResource LineBrush}"
+                                BorderThickness="1,0,1,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Margin="0,0,8,0" FontWeight="Bold" VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="·" />
+                                            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ValidationOk}" Value="True">
+                                                    <Setter Property="Text" Value="✓" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <TextBlock Text="{Binding ValidationText}"
+                                           FontSize="11"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource MutedBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Selected rows -->
+                        <TextBlock Text="Итог: импликанты" Style="{StaticResource SectionLabel}" Margin="0,18,0,0" />
+                        <TextBlock Text="{Binding ImplicantsText}"
+                                   FontFamily="{StaticResource MonoFont}"
+                                   FontSize="17"
+                                   Margin="0,6,0,0"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding SelectedRowsSortedText}"
+                                   Style="{StaticResource SmallText}"
+                                   Margin="0,4,0,0"
+                                   Visibility="{Binding ShowSortedRows, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Text="Номера выбранных строк"
+                                   Style="{StaticResource SmallText}"
+                                   Margin="0,2,0,0" />
+
+                        <Border Margin="0,18,0,0" Style="{StaticResource Divider}" />
+
+                        <TextBlock Text="Сохранить"
+                                   Style="{StaticResource SectionLabel}"
+                                   Margin="0,16,0,8" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                            <Button Content="Отчёт TXT"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding ExportTxtCommand}"
+                                    ToolTip="Полный текстовый отчёт: матрица, результат, статус, шаги"
+                                    Margin="0,0,8,0" />
+                            <Button Content="Журнал шагов CSV"
+                                    Style="{StaticResource GhostButton}"
+                                    Command="{Binding ExportCsvCommand}"
+                                    ToolTip="Шаги алгоритма в CSV для Excel" />
+                        </StackPanel>
+
+                        
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Status bar -->
+        <Border Grid.Row="4"
+                Height="30"
+                Padding="12,0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource LineBrush}"
+                BorderThickness="0,1,0,0">
+            <Grid>
+                <TextBlock Text="{Binding FooterText}"
+                           Style="{StaticResource SmallText}"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="{Binding MatrixSummary, StringFormat='матрица {0}'}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource SmallText}" />
+            </Grid>
+        </Border>
+    </Grid>
+    </Grid></Border>
+    </Grid>
+</Window>
