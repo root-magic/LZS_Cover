@@ -1,0 +1,54 @@
+# ==========================================
+# LzsCover — .NET / WPF
+# ==========================================
+
+# Результаты сборки
+repoz/**/[Bb]in/
+repoz/**/[Oo]bj/
+repoz/**/[Dd]ebug/
+repoz/**/[Rr]elease/
+repoz/**/publish/
+repoz/**/dist/
+repoz/**/build-pair*/
+
+# Visual Studio
+repoz/**/.vs/
+repoz/**/*.user
+repoz/**/*.suo
+repoz/**/*.userosscache
+repoz/**/*.sln.docstates
+repoz/**/*.wpftmp.csproj
+repoz/**/*_wpftmp.csproj
+
+# Другие среды разработки
+repoz/**/.idea/
+repoz/**/.vscode/
+repoz/**/*.DotSettings.user
+
+# Кэш и инструменты разработки
+repoz/**/.cache/
+repoz/**/.dsh/
+
+# Результаты тестирования
+repoz/**/TestResults/
+repoz/**/coverage/
+repoz/**/*.coverage
+repoz/**/*.coveragexml
+repoz/**/*.trx
+
+# Временные файлы
+repoz/**/*.log
+repoz/**/*.tmp
+repoz/**/*.bak
+repoz/**/*.old
+repoz/**/*.pdb
+repoz/**/*.cache
+
+# Системные файлы
+repoz/**/Thumbs.db
+repoz/**/Desktop.ini
+repoz/**/.DS_Store
+
+# Финальная сборка
+repoz/run/*
+!repoz/run/lzscover.exe
